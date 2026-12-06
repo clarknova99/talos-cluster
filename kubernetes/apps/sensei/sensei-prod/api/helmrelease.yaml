@@ -35,7 +35,7 @@ spec:
           app:
             image:
               repository: ghcr.io/clarknova99/project-sensei/backend
-              tag: main-2026-06-01-02-31-39-21e5e39@sha256:e2a8994dc96ffefd8627988d96856faf70a800177bf1c15dfa35d87009609acf
+              tag: main-2026-12-06-17-01-16-ea88dcc@sha256:a55e38bcb8ee9be5340b6150a64ac57e8929cb92c015886dd5696d44593fc97f
               pullPolicy: Always
             env:
               JWT_SECRET_KEY: ${SECRET_SENSEI_JWT_SECRET_KEY}
