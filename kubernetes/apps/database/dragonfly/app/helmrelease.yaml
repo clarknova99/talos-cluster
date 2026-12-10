@@ -20,7 +20,7 @@ spec:
           app:
             image:
               repository: ghcr.io/dragonflydb/operator
-              tag: v1.5.0@sha256:2ceb0128302cd7756b743cc5d56ec9479fb08163b5c563897045a4e5e1555f02
+              tag: v1.9.0@sha256:f8e9af77aaa4d82714eea7cf919c1ae2250eef7502b4cfd9f8a975854d2a00e5
             command: ["/manager"]
             args:
               - --health-probe-bind-address=:8081
