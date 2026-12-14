@@ -22,7 +22,7 @@ spec:
             image:
               # tag is pinned by .github/workflows/confluence-image.yaml after each build
               repository: ghcr.io/clarknova99/confluence-wiki
-              tag: latest
+              tag: 2026-12-14-15-44-12-ecae59a@sha256:e0da24b987df222ae25a85ad453a8a6581fa823c1cba6e0494428a00c7ed1001
             args: ["--quiet"]
             env:
               TZ: America/New_York
