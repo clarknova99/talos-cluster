@@ -1,0 +1,95 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: confluence
+  namespace: default
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: app-template
+    namespace: flux-system
+  interval: 30m
+
+  values:
+    controllers:
+      confluence:
+        replicas: 1
+        strategy: Recreate
+        containers:
+          app:
+            image:
+              # tag is pinned by .github/workflows/confluence-image.yaml after each build
+              repository: ghcr.io/clarknova99/confluence-wiki
+              tag: latest
+            args: ["--quiet"]
+            env:
+              TZ: America/New_York
+            probes:
+              liveness: &probes
+                enabled: true
+              readiness: *probes
+            resources:
+              requests:
+                cpu: 10m
+                memory: 256Mi
+              limits:
+                memory: 2Gi
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: { drop: ["ALL"] }
+    defaultPodOptions:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1025
+        runAsGroup: 1025
+        fsGroup: 1025
+        fsGroupChangePolicy: OnRootMismatch
+        supplementalGroups: [100]
+        seccompProfile: { type: RuntimeDefault }
+
+    service:
+      app:
+        controller: confluence
+        ports:
+          http:
+            port: &port 8765
+
+    route:
+      app:
+        annotations:
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/group: Apps
+          gethomepage.dev/icon: confluence.svg
+          gethomepage.dev/name: Confluence
+        hostnames:
+          - confluence.${SECRET_DOMAIN}
+        parentRefs:
+          - name: envoy-internal
+            namespace: network
+            sectionName: https
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: *port
+
+    persistence:
+      wiki:
+        enabled: true
+        type: nfs
+        server: 192.168.1.2
+        path: /volume1/network-storage/Code/wbd/confluence/wiki
+        globalMounts:
+          - path: /wiki
+            readOnly: true
+      cache:
+        enabled: true
+        existingClaim: confluence-cache
+        globalMounts:
+          - path: /cache
+      tmp:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp

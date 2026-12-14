@@ -1,0 +1,13 @@
+---
+# Full-text search index. SQLite must not live on NFS, and rebuilding it
+# means reading every page over the share, so it survives pod restarts.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: confluence-cache
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 5Gi
+  storageClassName: ceph-block

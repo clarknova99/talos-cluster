@@ -83,9 +83,9 @@ model_list:
     litellm_params:
       model: openrouter/z-ai/glm-5.1
       api_key: ${SECRET_SENSEI_OPENROUTER_KEY}
-  - model_name: openrouter-anthropic-claude-haiku-4.5
+  - model_name: openrouter-anthropic-claude-haiku-5.5
     litellm_params:
-      model: openrouter/anthropic/claude-haiku-4.5
+      model: openrouter/anthropic/claude-haiku-5.5
       api_key: ${SECRET_SENSEI_OPENROUTER_KEY}
   - model_name: gemini-gemini-2.5-flash
     litellm_params:

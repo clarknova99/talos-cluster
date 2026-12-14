@@ -1,0 +1,73 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+name: "Confluence Wiki Image"
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["main"]
+    paths:
+      - kubernetes/apps/default/confluence/image/**
+      - .github/workflows/confluence-image.yaml
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+env:
+  IMAGE: ghcr.io/${{ github.repository_owner }}/confluence-wiki
+  CONTEXT: kubernetes/apps/default/confluence/image
+  HELMRELEASE: kubernetes/apps/default/confluence/app/helmrelease.yaml
+
+jobs:
+  build:
+    name: Build and Pin Image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Log in to GHCR
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Compute Tag
+        id: tag
+        run: echo "tag=$(date -u +%Y-%m-%d-%H-%M-%S)-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - name: Build and Push
+        id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: ${{ env.CONTEXT }}
+          platforms: linux/amd64
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:${{ steps.tag.outputs.tag }}
+            ${{ env.IMAGE }}:latest
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Pin HelmRelease to New Image
+        env:
+          PINNED: ${{ steps.tag.outputs.tag }}@${{ steps.build.outputs.digest }}
+        run: |
+          sed -i -E "\#repository: ${IMAGE}\$#{n;s#(tag: ).*#\1${PINNED}#}" "${HELMRELEASE}"
+          git diff --exit-code -- "${HELMRELEASE}" && { echo "already pinned"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update confluence wiki image to ${PINNED%@*}" -- "${HELMRELEASE}"
+          git pull --rebase origin main
+          git push origin HEAD:main
