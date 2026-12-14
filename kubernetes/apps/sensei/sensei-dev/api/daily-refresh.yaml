@@ -14,7 +14,7 @@ spec:
             - name: sensei-secret
           containers:
             - name: dev-daily-user-refresh
-              image: ghcr.io/clarknova99/project-sensei/backend:dev-2026-12-14-17-26-39-2a084ea@sha256:feee45b07dbee02808e9365207f56ea2fed483c731306413011baf66e51f5f28
+              image: ghcr.io/clarknova99/project-sensei/backend:dev-2026-12-14-17-43-52-419dc66@sha256:d8dd8481d0bfe04a8e035c60ecf0e61426a0daf69895d06a3bec9ef460133561
               imagePullPolicy: Always
               command: ["/bin/sh", "-c", "cd /app && python3 -m workers.daily_refresh"]
               env:
