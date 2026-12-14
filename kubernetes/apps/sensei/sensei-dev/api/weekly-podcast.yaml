@@ -41,15 +41,15 @@ spec:
                 - name: STOCKFISH_PATH
                   value: /usr/games/stockfish
                 - name: LANGFUSE_PUBLIC_KEY
-                  value: ${SECRET_LANGFUSE_PUBLIC_KEY}
+                  value: ${SECRET_LANGFUSE_DEV_PUBLIC_KEY}
                 - name: LANGFUSE_SECRET_KEY
-                  value: ${SECRET_LANGFUSE_SECRET_KEY}
+                  value: ${SECRET_LANGFUSE_DEV_SECRET_KEY}
                 - name: LANGFUSE_HOST
-                  value: http://langfuse-v3-web.sensei.svc.cluster.local:3000
+                  value: http://langfuse-dev-web.sensei.svc.cluster.local:3000
                 - name: LITELLM_BASE_URL
-                  value: http://litellm.sensei.svc.cluster.local:4000
+                  value: http://litellm-dev.sensei.svc.cluster.local:4000
                 - name: LITELLM_API_KEY
-                  value: ${SECRET_LITELLM_API_KEY}
+                  value: ${SECRET_LITELLM_DEV_API_KEY}
                 - name: GOOGLE_TTS_API_KEY
                   value: ${SECRET_SENSEI_GEMINI_KEY}
                 - name: FRONTEND_BASE_URL
