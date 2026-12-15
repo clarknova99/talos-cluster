@@ -1,0 +1,23 @@
+apiVersion: v1
+data:
+    .dockerconfigjson: ENC[AES256_GCM,data:Dfune3amLs2t83mxfbtyakMfV4fQYd25r/jenkWoOZxFMtg90YPT6slR4Ol+N7w/wBhOhMuhLapkWHYC2cnkIXIEV/52FYHrA+PyReRnR/zZuTkdDjsDSD9hEL+XZg7p2xMX3EEWVLbE2vI+U1/5REqsI7t0Im2XYqbylIPX5/1QK7Tjym/XGIyxe2G530TV366rj5MN/s/AwtxjQ9WXScRi0dy/voFBnc9Wh1uisN5tvc/4nJg1aOC+7bHvZMXOryluFKUu5dkCMu8PT4BnQ2lQs2lHIvWMjr3KQcD4AzsM8ng41xmkvW42T8UxCCH9Vu6L8b6ONlw=,iv:FGV3SMKo9ijAVpHUn4iNiYDt6P0K42gLeuwbhXOg5Zc=,tag:g9QR1r/kidudosbe2CxTmg==,type:str]
+kind: Secret
+metadata:
+    name: zoomchess-preview-registry
+    namespace: sensei
+type: kubernetes.io/dockerconfigjson
+sops:
+    age:
+        - recipient: age1q6l62kwaly44pl9vwedqvxtxv0fsndtq53s6kzclsccslne7cpfs2352vr
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSA2bFVNem53TU5uWE1vNGZa
+            QjlFUHNKb3l3aktDNFY2SFJlS0RocmxQd3hjCkpNVFpxSjVYZkhlQXgvc09IcXdG
+            dkVFcS9hY0R6Wm12T2NscndBN3JzSzQKLS0tIFVNOW13UEpPRU1KZVp6QkJlRk4r
+            UmFDTy9UMjUveHVidjNWazRjV1pERU0KMP1QO4ImIo4tRpz/60MbA4aOnBNMW+iX
+            ehV6CenPGuWtiNdTtYPyYmIBP6WEh57rayK04z3fn8pSHz9ijdnfdg==
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2026-12-15T04:44:33Z"
+    mac: ENC[AES256_GCM,data:CllicHdJ5czjdCUODGEp8pGeIcFMwbYLZmikxysXndmTtknJN3PpMQihkq/zVAvpmNcDCTW1J33kCqyTbpnjLKQL6kHNZ4EKdN7nO6OpkoN/dieFVHzHpu958KdTLfM5vurYEDDSlJMDp/dic/ZzSvcOVM/l1aNpQqxl+bWhtvQ=,iv:8hCyeXmKsWdggdyV8FNrb+em85inKYK3jOayaKeT+a4=,tag:kIKXHg6y+uCGZhwdt3WjaQ==,type:str]
+    encrypted_regex: ^(data|stringData)$
+    version: 3.10.2

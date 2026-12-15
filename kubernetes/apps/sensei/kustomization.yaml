@@ -16,4 +16,5 @@ resources:
   - ./sensei-stage/ks.yaml
   - ./sensei-dev/ks.yaml
   - ./openreplay/ks.yaml
+  - ./zoomchess/ks.yaml
   # - ./temps/ks.yaml
