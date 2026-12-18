@@ -5,7 +5,7 @@ metadata:
     namespace: sensei
 type: Opaque
 stringData:
-    .htpasswd: ENC[AES256_GCM,data:Bxda77biS9ygFCSBcb5ZqJHnYG+45BG2CIK6YCPkdKyNWP2HS8aGv2M=,iv:yDoOhdhtxG83gqmAySILQW+eWX77EGYpPqCueI1yW9g=,tag:xNoAGiiAWBwxy3PN5nfV6Q==,type:str]
+    .htpasswd: ENC[AES256_GCM,data:KqqYF7xSlu44Cx2QwCeSeP0=,iv:1rDbWLCs24gH24xvnWNTjS/kR0wqw5HfnDrDa0nf4To=,tag:QxA3H9cbHDbMr7iCePsJWg==,type:str]
 sops:
     age:
         - enc: |
@@ -18,6 +18,6 @@ sops:
             -----END AGE ENCRYPTED FILE-----
           recipient: age1q6l62kwaly44pl9vwedqvxtxv0fsndtq53s6kzclsccslne7cpfs2352vr
     encrypted_regex: ^(data|stringData)$
-    lastmodified: "2026-12-18T16:41:07Z"
-    mac: ENC[AES256_GCM,data:GpGSoJ0Tl5eRRict2RW6nS08lxVJ9HhLsz5AdPWvNG3cOROBh0ssSDbQY66nx9kpIxLpld3pdd8/XhoTs3RWURb/bHPXwRblQrwW/VNh7hTzxyggeywB/+UwPpNXPOUH6KLgCuVj5uGfv+NzGzr7cQ6UMRmxKHZyE3j2zHY0G2o=,iv:Ce/KyrpC4RSJtqUO9j3MuAkq16I7BRphafzQyetoEPI=,tag:gQQYksQ/gfoVo/hXbYFlbw==,type:str]
+    lastmodified: "2026-12-18T17:04:04Z"
+    mac: ENC[AES256_GCM,data:QnDtD6vQ/W81BUVAz/AfKlRfpE7aRo9hiMkA/XJ8ARkSrM+MH/+wh2ZKv4Dg/ogT0nAr2RlTkdUy5tNO4KomxFfYrfjTSNYuWO7PeBOsBRWcjIiD/7vOP4vqmrwFMGaWKTjSDgjQP6j5DS2+OxrGv48M79UVL2IlcNrAcADZt4o=,iv:8Idwjc313mM4/+5iqCBwRzCzthssZaWh5gzISCm+OwA=,tag:syeCHaTGsUtchUMjV0qR5g==,type:str]
     version: 3.13.3
