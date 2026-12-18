@@ -6,3 +6,13 @@ namespace: sensei
 resources:
   - ./registry.sops.yaml
   - ./helmrelease.yaml
+configMapGenerator:
+  - name: zoomchess-gallery-47d66b3bbbd2
+    files:
+      - index.html
+      - serve.cjs
+generatorOptions:
+  disableNameSuffixHash: true
+  annotations:
+    # The JavaScript templates use dollar expressions that are not cluster variables.
+    kustomize.toolkit.fluxcd.io/substitute: disabled

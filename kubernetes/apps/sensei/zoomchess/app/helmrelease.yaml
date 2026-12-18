@@ -17,14 +17,13 @@ spec:
         replicas: 1
         containers:
           app:
+            # Serve the guest gallery with the existing pinned Node runtime.
+            command: ["node", "/gallery/serve.cjs"]
             image:
               # Pinned by digest to the tested release.
               repository: ghcr.io/clarknova99/zoomchess
               tag: preview-42446afff2007676a931ecfdb18807c1f23337e2@sha256:2ce6cb0665988f12f5d437d09e6fcb9f56d2040ff82b80c7b4354dc5943fc722
             env:
-              # Kubernetes sets HOSTNAME to the pod name, which would override the image's
-              # 0.0.0.0 and make the Next.js server bind to the pod address only.
-              HOSTNAME: 0.0.0.0
               PORT: &port 3000
             resources:
               requests:
@@ -70,7 +69,12 @@ spec:
             seccompProfile:
               type: RuntimeDefault
     persistence:
-      # The root filesystem is read-only; Next.js writes only its cache and temp files.
+      gallery:
+        type: configMap
+        name: zoomchess-gallery-47d66b3bbbd2
+        globalMounts:
+          - path: /gallery
+            readOnly: true
       cache:
         type: emptyDir
         globalMounts:
