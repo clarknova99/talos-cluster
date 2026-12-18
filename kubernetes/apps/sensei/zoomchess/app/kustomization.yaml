@@ -9,7 +9,7 @@ resources:
   - ./securitypolicy.yaml
   - ./helmrelease.yaml
 configMapGenerator:
-  - name: zoomchess-gallery-47d66b3bbbd2
+  - name: zoomchess-gallery-9b856ad8c20f
     files:
       - index.html
       - serve.cjs

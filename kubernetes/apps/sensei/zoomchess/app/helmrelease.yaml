@@ -71,7 +71,7 @@ spec:
     persistence:
       gallery:
         type: configMap
-        name: zoomchess-gallery-47d66b3bbbd2
+        name: zoomchess-gallery-9b856ad8c20f
         globalMounts:
           - path: /gallery
             readOnly: true

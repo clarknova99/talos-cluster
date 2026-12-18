@@ -277,11 +277,9 @@ body main.program{display:block;width:min(91%,1180px);padding:0;margin:auto}
 .gallery .logo{font-size:22px}
 }
 @media(max-width:480px){.gallery .line{flex-wrap:wrap;gap:10px}.critique div{grid-template-columns:70px 1fr}}
-.briefing{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,64px);padding:22px 0;border-top:1px solid var(--rule);margin:20px 0 0}
+.briefing{padding:22px 0;border-top:1px solid var(--rule);margin:20px 0 0}
 .briefing h2{font-size:clamp(22px,2vw,30px);margin:0 0 10px}
-.briefing p{max-width:75ch;font-size:16px;line-height:1.55}
-.briefing details{border:none}.briefing summary{font-size:15px}
-.briefing a{font-weight:700;color:#183eab;display:inline-flex;align-items:center;min-height:44px}
+.briefing p{max-width:90ch;font-size:16px;line-height:1.55}
 .briefing+div.filters{margin-top:0}
 .c6 .academy h2,.c6 .reportStory h2{font-size:clamp(26px,2.6vw,38px);line-height:1.1}
 .c6 .academyHero .welcome h1{font-size:clamp(40px,5.2vw,78px)}
@@ -333,7 +331,7 @@ body main.program{display:block;width:min(91%,1180px);padding:0;margin:auto}
 .c6:has(.nightMode input:checked) .tools b{color:#ffda83}
 @media(max-width:1000px){.miniLesson{flex-direction:column;align-items:flex-start}.miniLesson .forkArt{width:100%;max-width:240px;align-self:center}.c6 .coursePath ol{grid-template-columns:1fr 1fr}}
 @media(max-width:840px){
-.briefing,.exercise,.reportStory,.c6 .coaching .overview,.c6 .academy .syllabus ul{grid-template-columns:minmax(0,1fr);gap:20px}
+.exercise,.reportStory,.c6 .coaching .overview,.c6 .academy .syllabus ul{grid-template-columns:minmax(0,1fr);gap:20px}
 .c6 .academy .syllabus ul{gap:0}
 .exerciseArt{grid-row:1}.exerciseArt .forkArt{max-width:250px}
 .academyHero .lessonWindow{max-width:540px;margin:auto}
@@ -601,12 +599,10 @@ const steps=[
  ['Practice in new positions','Try the idea on the board, get feedback and retry missed moves. The course includes thousands of positions so you can recognize the pattern in different games.'],
  ['Review your progress','Your Progress Report shows which topics you’ve studied and where you need more practice. Review a chapter yourself or work on the next assignment from your coach.']
 ]
-function rationale(){
+function designChallenge(){
  return `<section class="briefing" aria-label="Design brief">
  <div><h2>The design challenge</h2><p>How can one chess school welcome a child learning the rules and an adult studying strategy? Children need an invitation to play. Adults want a serious course, and parents want to know what their child will learn. Coaches need to see who needs help. Schools need evidence of progress.</p></div>
- <div><h2>Why Academy starts with the program</h2><p>A puzzle shows one move. Academy first shows what students can learn and how coaches can use their work. A knight-fork lesson then connects the curriculum, hands-on practice and a class report, so visitors can judge the program before considering membership.</p>
- <details><summary>Where the design choices came from</summary><p>Academy keeps its navy and gold. Study Guide inspired the numbered learning sequence. Classroom shaped the report, which puts each result beside a teaching decision. Knight Club adds a playful illustration to the exercise. Practice Room inspired an optional dark board area for longer sessions.</p></details>
- <a href="${url(6,0)}">Explore Option 6 · Academy →</a></div></section>`
+</section>`
 }
 function forkDiagram(answer){
  // Crop to files c–g, ranks 7–4. The knight on e5 attacks d7 and f7.
@@ -951,7 +947,7 @@ function gallery(){
  }
  design=0
  root.innerHTML=`<main class="gallery"><div class="line"><div class="logo"><span class="mark"></span>ZoomChess</div><a class="live-link" href="https://zoomchess.com/" target="_blank" rel="noopener noreferrer">Current site · zoomchess.com ↗</a></div><h1>Compare six designs</h1>
- ${rationale()}
+ ${designChallenge()}
  <p>Choose a page and screen size, then open any preview. Use keys 1–6 to switch designs.</p>
  <div class="filters">${navigation(true)}${viewpicker()}</div>${comparison()}<div class="grid${viewport?' phones':''}" style="--ratio:${width}/${height}">${cards.map(([ref,name],i)=>`<article class="proposal"><a href="${url(i+1,page)}"><div class="preview${page&&!viewport?' full-page':''}" aria-hidden="true" inert><iframe sandbox="allow-same-origin" tabindex="-1" title="Preview" width="${width}" height="${height}" style="border:0;transform-origin:0 0;pointer-events:none"></iframe></div><small>0${i+1}　/　${ref}</small><h2>${name} ↗</h2></a>${designNotes(i)}</article>`).join('')}</div></main>`
  const matrix=root.querySelector('.comparison')
