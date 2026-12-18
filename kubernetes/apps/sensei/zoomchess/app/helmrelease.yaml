@@ -91,6 +91,8 @@ spec:
             port: *port
     route:
       main:
+        # Keep the route name aligned with the Envoy SecurityPolicy.
+        forceRename: zoomchess-preview
         annotations:
           # A temporary review site: not in Gatus, and no homepage entry.
           gatus.home-operations.com/enabled: "false"

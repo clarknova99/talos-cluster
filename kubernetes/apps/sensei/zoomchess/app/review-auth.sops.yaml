@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: zoomchess-review-auth
+    namespace: sensei
+type: Opaque
+stringData:
+    .htpasswd: ENC[AES256_GCM,data:Bxda77biS9ygFCSBcb5ZqJHnYG+45BG2CIK6YCPkdKyNWP2HS8aGv2M=,iv:yDoOhdhtxG83gqmAySILQW+eWX77EGYpPqCueI1yW9g=,tag:xNoAGiiAWBwxy3PN5nfV6Q==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBMY2RDckJPNTRKRGxwOWxK
+            a1UzWktWdHNuZk1ia1Y4SHFsbGtBdnIyenpnClhnYzh3R3RRY1FEazVEUmsxeWRD
+            YWdXQ3dBRzJldUFLVjJKUEFiVWRhQVEKLS0tIDJDOStKWGt0QjErSzVsUTJmT2Q3
+            YzRUbDlYTlpDck1XYi9VN1hjOEM5VUEKb9OsJSNq9LQBbsZcJDM8faSqwIsRi4XL
+            lWSLTYUHIJKNJSUJIcV7lfWC8Z+AHZkJU/edsE8UYXDHLy4VA9NXVA==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1q6l62kwaly44pl9vwedqvxtxv0fsndtq53s6kzclsccslne7cpfs2352vr
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-18T16:41:07Z"
+    mac: ENC[AES256_GCM,data:GpGSoJ0Tl5eRRict2RW6nS08lxVJ9HhLsz5AdPWvNG3cOROBh0ssSDbQY66nx9kpIxLpld3pdd8/XhoTs3RWURb/bHPXwRblQrwW/VNh7hTzxyggeywB/+UwPpNXPOUH6KLgCuVj5uGfv+NzGzr7cQ6UMRmxKHZyE3j2zHY0G2o=,iv:Ce/KyrpC4RSJtqUO9j3MuAkq16I7BRphafzQyetoEPI=,tag:gQQYksQ/gfoVo/hXbYFlbw==,type:str]
+    version: 3.13.3

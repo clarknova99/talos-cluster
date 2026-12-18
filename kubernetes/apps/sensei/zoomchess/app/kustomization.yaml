@@ -5,6 +5,8 @@ kind: Kustomization
 namespace: sensei
 resources:
   - ./registry.sops.yaml
+  - ./review-auth.sops.yaml
+  - ./securitypolicy.yaml
   - ./helmrelease.yaml
 configMapGenerator:
   - name: zoomchess-gallery-47d66b3bbbd2
