@@ -16,7 +16,7 @@ spec:
             - name: sensei-secret
           containers:
             - name: prod-weekly-podcast
-              image: ghcr.io/clarknova99/project-sensei/backend:main-2026-12-06-23-00-56-080adbc@sha256:a76ed3c0aa76895394ea66a21ba9d7cee66beefeb2da11a081692d709f618be9
+              image: ghcr.io/clarknova99/project-sensei/backend:main-2026-12-21-22-05-58-d431de8@sha256:cab1d00540816b0dcd8e72cd049d09ada067377c349c9e6e5544480f02da59dc
               imagePullPolicy: Always
               command: ["/bin/sh", "-c", "cd /app && python3 -m workers.weekly_podcast"]
               env:
