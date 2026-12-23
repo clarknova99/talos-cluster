@@ -1,5 +1,5 @@
 # Debian trixie: the full-text index uses FTS5 contentless_delete, which needs SQLite >= 3.43.
-FROM python:3.14-slim-trixie
+FROM python:3.15-slim-trixie
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
