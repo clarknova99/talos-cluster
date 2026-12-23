@@ -15,7 +15,6 @@ spec:
     controllers:
       sensei-prod-api:
         replicas: 3
-        strategy: RollingUpdate
         # Hold startup until the database is writable. Normally instant; during a failback from AWS
         # DR the database is a read-only replica, so these pods can start early and wait here
         # (dr/FAILBACK-CHECKLIST.md). $${PG_URI} is escaped from Flux substitution.
