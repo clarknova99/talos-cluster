@@ -28,6 +28,8 @@ spec:
                   value: ${SECRET_SENSEI_OPENAI_KEY}
                 - name: ENVIRONMENT
                   value: prod
+                - name: SENSEI_COACH_MODEL
+                  value: openrouter-anthropic-claude-haiku-5.5
                 - name: PG_URI
                   value: postgresql://${SECRET_SENSEI_USERNAME}:${SECRET_SENSEI_PASSWORD}@postgres16vector-rw.database.svc.cluster.local:5432/sensei-prod
                 - name: DISCORD_WEBHOOK
