@@ -19,7 +19,7 @@ spec:
           app:
             image:
               repository: ghcr.io/clarknova99/project-sensei/frontend
-              tag: stage-2026-12-21-21-40-52-27b775d@sha256:90e6e697611bb7493657bf594f9a586b398d33d8fc236cea9ab89ab9f0006add
+              tag: stage-2026-12-26-16-45-38-c35bc50@sha256:a60b0ef1235442fd6fecbe3cfc2aaed5ff0b8c7b887c9617607b1e894aeccca6
               pullPolicy: Always
             env:
               SENSEI_API_KEY: ${SECRET_SENSEI_API_KEY}
