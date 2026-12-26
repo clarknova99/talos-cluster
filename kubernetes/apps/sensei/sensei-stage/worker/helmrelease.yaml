@@ -19,7 +19,7 @@ spec:
           app:
             image:
               repository: ghcr.io/clarknova99/project-sensei/backend
-              tag: stage-2026-12-21-16-43-02-38faaa7@sha256:ca92aca77cf47d3438f4d370a60ba51aba55b2180715fd7995764c932b05b4d0
+              tag: stage-2026-12-26-16-32-27-c35bc50@sha256:d0d3f5e944fdd5c603cb796a6549994a84a035926377e08e7d16984edced7807
               pullPolicy: Always
             command: ["/bin/sh", "-c", "cd /app && python3 -m workers.game_worker"]
             env:
