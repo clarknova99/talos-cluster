@@ -1,0 +1,14 @@
+---
+# yaml-language-server: $schema=https://kochhaus-schemas.pages.dev/postgresql.cnpg.io/database_v1.json
+# The ZoomChess site (kubernetes/apps/sensei/zoomchess). `retain` keeps the data if this CR is removed.
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: postgres16-zoomchess
+spec:
+  cluster:
+    name: postgres16
+  name: zoomchess
+  owner: zoomchess
+  ensure: present
+  databaseReclaimPolicy: retain

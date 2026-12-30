@@ -5,8 +5,10 @@ kind: Kustomization
 resources:
   - ./mfcommander-sync-role.sops.yaml
   - ./mfcommander-grafana-role.sops.yaml
+  - ./zoomchess-role.sops.yaml
   - ./cluster16.yaml
   - ./database-mfcommander.yaml
+  - ./database-zoomchess.yaml
   - ./scheduledbackup.yaml
   #- ./prometheusrule.yaml
   - ./service.yaml

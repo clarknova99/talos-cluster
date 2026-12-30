@@ -1,6 +1,7 @@
 ---
 # yaml-language-server: $schema=https://raw.githubusercontent.com/fluxcd-community/flux2-schemas/main/kustomization-kustomize-v1.json
-# Temporary preview. Remove this directory and its line in ../kustomization.yaml when it ends.
+# The ZoomChess review site: the signed-in site with fictional people, behind a review password.
+# It keeps the name zoomchess-preview so the password policy stays attached to the route throughout.
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
@@ -11,6 +12,8 @@ spec:
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
+  dependsOn:
+    - name: cloudnative-pg-cluster
   path: ./kubernetes/apps/sensei/zoomchess/app
   prune: true
   sourceRef:

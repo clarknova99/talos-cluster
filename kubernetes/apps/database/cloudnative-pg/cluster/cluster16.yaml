@@ -15,7 +15,7 @@ spec:
     name: cloudnative-pg-secrets
   enableSuperuserAccess: true
   # Declarative roles for the MFCommander telemetry mirror
-  # (kubernetes/apps/observability/mfcommander-telemetry). Passwords live in the
+  # (kubernetes/apps/observability/mfcommander-telemetry) and the ZoomChess site. Passwords live in the
   # SOPS-encrypted basic-auth secrets next to this file.
   managed:
     roles:
@@ -35,6 +35,14 @@ spec:
         connectionLimit: 10
         passwordSecret:
           name: mfcommander-grafana-role
+      - name: zoomchess
+        ensure: present
+        comment: ZoomChess site; owns the zoomchess database
+        login: true
+        inherit: true
+        connectionLimit: 30
+        passwordSecret:
+          name: zoomchess-role
   postgresql:
     parameters:
       max_connections: "400"

@@ -1,8 +1,28 @@
-# ZoomChess preview access
+# ZoomChess review site
 
-[Open the Academy preview](https://zoomchess.senseichess.com/). Envoy Gateway protects every path on the `zoomchess-preview` HTTPRoute in the `sensei` namespace. The [SecurityPolicy](app/securitypolicy.yaml) reads the `.htpasswd` key from the [encrypted review Secret](app/review-auth.sops.yaml).
+[Open the review site](https://zoomchess.senseichess.com/). It runs the signed-in ZoomChess site with fictional people. Envoy Gateway asks for the review password on every path of the `zoomchess-preview` HTTPRoute in the `sensei` namespace. The [SecurityPolicy](app/securitypolicy.yaml) reads the `.htpasswd` key from the [encrypted review Secret](app/review-auth.sops.yaml).
 
-The pinned guest image serves Academy directly. After signing in, check that **Try a lesson** opens the knight fork and that [Parents and coaches](https://zoomchess.senseichess.com/schools) opens the sample reports. Old design links such as `/#2/home` should open Academy without a design picker.
+**Fictional people only.** No real learner may use this site.
+
+## Release a version
+
+1. In [helmrelease.yaml](app/helmrelease.yaml), set the app tag and the `-migrate` tag to the same commit, each with its digest.
+2. Commit with `task flux:commit -- "..."`. The migration job runs first. If it fails, the running version stays up.
+
+## Add the example people, once
+
+The database starts empty. The `examples` job is suspended and refuses a database that already has users.
+
+```sh
+kubectl -n sensei create job zoomchess-examples --from=cronjob/zoomchess-preview-examples
+kubectl -n sensei logs job/zoomchess-examples
+```
+
+Every account uses one password. Read it with `sops decrypt --extract '["stringData"]["EXAMPLE_PASSWORD"]' app/zoomchess.sops.yaml` from this directory.
+
+## Go back to the guest-only version
+
+Revert the release commit. The database is kept.
 
 ## Change the review password
 
@@ -40,7 +60,7 @@ stringData:
         review:{SHA}<generated digest>
 ```
 
-Save and exit. SOPS encrypts the file on disk. **Never put a plaintext password in the htpasswd entry.** SOPS protects the file in Git, while Envoy still needs a correctly formatted hash after decryption. A malformed entry can cause HTTP 500 for the whole preview.
+Save and exit. SOPS encrypts the file on disk. **Never put a plaintext password in the htpasswd entry.** SOPS protects the file in Git, while Envoy still needs a correctly formatted hash after decryption. A malformed entry can cause HTTP 500 for the whole site.
 
 ### 4. Check and deploy
 
@@ -66,7 +86,7 @@ curl -sSI https://zoomchess.senseichess.com/
 curl -sSI -u review https://zoomchess.senseichess.com/
 ```
 
-The first request should return **401** with a Basic authentication challenge. Enter the new password at the second prompt. Expect **200**. Open a fresh private browser window to confirm Academy loads without relying on cached credentials.
+The first request should return **401** with a Basic authentication challenge. Enter the new password at the second prompt. Expect **200**. Open a fresh private browser window to confirm the site loads without relying on cached credentials.
 
 ## Add or remove reviewers
 
@@ -76,7 +96,7 @@ Run `htpasswd -ns harlan` or `htpasswd -ns santosh` for an individual login. Add
 
 - **401 with the new password** — Check the username and Flux revision. Use the password entered at the prompt, never the generated hash.
 - **500 before the login prompt** — Check every htpasswd line for the `username:{SHA}` prefix and a complete digest. Regenerate any malformed entries and redeploy.
-- **200 without credentials** — Treat the preview as public until the policy is confirmed. Inspect the route and policy conditions.
+- **200 without credentials** — Treat the site as public until the policy is confirmed. Inspect the route and policy conditions.
 
 ```sh
 kubectl -n sensei describe httproute zoomchess-preview
