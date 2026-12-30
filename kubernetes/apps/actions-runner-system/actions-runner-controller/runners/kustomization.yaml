@@ -6,4 +6,5 @@ resources:
   - ./gha.sops.yaml
   - ./helmrelease.yaml
   - ./sensei.yaml
+  - ./zoomchess.yaml
   - ./rbac.yaml

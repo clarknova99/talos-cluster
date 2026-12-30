@@ -1,0 +1,67 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/fluxcd-community/flux2-schemas/main/helmrelease-helm-v2beta2.json
+# Runs ZoomChess checks and image builds, so they use no GitHub-hosted minutes. Jobs get Docker in a
+# sidecar and no permission in the cluster or Talos: this release mounts no secret and binds no role.
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &name zoomchess-runner
+spec:
+  interval: 30m
+  chart:
+    spec:
+      chart: gha-runner-scale-set
+      version: 0.14.2
+      sourceRef:
+        kind: HelmRepository
+        name: actions-runner-controller
+        namespace: flux-system
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  uninstall:
+    keepHistory: false
+  values:
+    githubConfigUrl: https://github.com/clarknova99/zoomchess
+    githubConfigSecret: actions-runner-runner-secrets
+    runnerScaleSetName: *name
+    # Nothing runs between jobs. Two at a time leaves room for everything else on the node.
+    minRunners: 0
+    maxRunners: 2
+    containerMode:
+      type: dind
+    controllerServiceAccount:
+      name: actions-runner-controller
+      namespace: actions-runner-system
+    template:
+      spec:
+        automountServiceAccountToken: false
+        # The browser tests are timed, so prefer the faster worker and never use a control plane node.
+        affinity:
+          nodeAffinity:
+            requiredDuringSchedulingIgnoredDuringExecution:
+              nodeSelectorTerms:
+                - matchExpressions:
+                    - key: node-role.kubernetes.io/control-plane
+                      operator: DoesNotExist
+            preferredDuringSchedulingIgnoredDuringExecution:
+              - weight: 100
+                preference:
+                  matchExpressions:
+                    - key: kubernetes.io/hostname
+                      operator: In
+                      values: ["jupiter"]
+        containers:
+          - name: runner
+            image: ghcr.io/actions/actions-runner:2.339.1
+            command: ["/home/runner/run.sh"]
+            resources:
+              requests:
+                cpu: "1"
+                memory: 2Gi
+              limits:
+                memory: 8Gi
