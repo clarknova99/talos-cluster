@@ -1,7 +1,6 @@
 ---
 # yaml-language-server: $schema=https://raw.githubusercontent.com/fluxcd-community/flux2-schemas/main/kustomization-kustomize-v1.json
-# The ZoomChess review site: the signed-in site with fictional people, behind a review password.
-# It keeps the name zoomchess-preview so the password policy stays attached to the route throughout.
+# The ZoomChess review site: the signed-in site with fictional people, open to anyone.
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:

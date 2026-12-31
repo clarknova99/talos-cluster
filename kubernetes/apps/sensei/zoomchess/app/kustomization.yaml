@@ -5,7 +5,5 @@ kind: Kustomization
 namespace: sensei
 resources:
   - ./registry.sops.yaml
-  - ./review-auth.sops.yaml
   - ./zoomchess.sops.yaml
-  - ./securitypolicy.yaml
   - ./helmrelease.yaml
