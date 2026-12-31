@@ -20,7 +20,7 @@ spec:
             image:
               # Pinned by digest to the tested release. Change it together with the -migrate tag below.
               repository: ghcr.io/clarknova99/zoomchess
-              tag: 299ab399553b07ab6e2aa47da9bfc7384d671e6a@sha256:3e510e3f5446b50d643e4c8966535ea9044d5a1b8cc5a4239fff915b2ba6dc85
+              tag: a45e39945ca45e92197ab89f94b943a7f0f86a34@sha256:b5ecdf4614ef40f8d136df554ba0fa2b6911c927151b0e8f38f8876cc7a4051a
             env:
               # Bind Next.js to all pod interfaces even when Kubernetes sets HOSTNAME.
               HOSTNAME: 0.0.0.0
@@ -87,7 +87,7 @@ spec:
           app:
             image: &migrateImage
               repository: ghcr.io/clarknova99/zoomchess
-              tag: 299ab399553b07ab6e2aa47da9bfc7384d671e6a-migrate@sha256:8583f845316d976aadbc37ad57bd843c58e33c342598c37fbc2d428dc7dab5b2
+              tag: a45e39945ca45e92197ab89f94b943a7f0f86a34-migrate@sha256:02aa84a58e36ff17b018ef2a0c7c78d02829e4159dd7bfbde36df914455f3684
             env:
               DATABASE_URL: *databaseUrl
             resources: &jobResources
