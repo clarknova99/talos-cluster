@@ -9,13 +9,14 @@
 1. In [helmrelease.yaml](app/helmrelease.yaml), set the app tag and the `-migrate` tag to the same commit, each with its digest.
 2. Commit with `task flux:commit -- "..."`. The migration job runs first. If it fails, the running version stays up.
 
-## Add the example people, once
+## Add the example people and lessons
 
-The database starts empty. The `examples` job is suspended and refuses a database that already has users.
+The `examples` job is suspended and runs only by hand. In an empty database it adds ten fictional people and three lessons. If those ten are already there without lessons, it adds only the lessons and leaves accounts and passwords alone. It refuses a database with any other user. Running it again adds nothing.
 
 ```sh
-kubectl -n sensei create job zoomchess-examples --from=cronjob/zoomchess-preview-examples
-kubectl -n sensei logs job/zoomchess-examples
+job=zoomchess-examples-$(date +%m%d%H%M)
+kubectl -n sensei create job "$job" --from=cronjob/zoomchess-preview-examples
+kubectl -n sensei logs "job/$job"
 ```
 
 Every account uses one password. Read it with `sops decrypt --extract '["stringData"]["EXAMPLE_PASSWORD"]' app/zoomchess.sops.yaml` from this directory.
