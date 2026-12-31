@@ -1,2 +1,2 @@
 # Server-only dependencies; the exporter (cme) and indexer stay on the Mac.
-markdown-it-py==4.3.0
+markdown-it-py==4.4.0
