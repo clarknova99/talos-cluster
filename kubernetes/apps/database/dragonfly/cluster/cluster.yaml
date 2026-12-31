@@ -5,7 +5,7 @@ kind: Dragonfly
 metadata:
   name: dragonfly
 spec:
-  image: ghcr.io/dragonflydb/dragonfly:v1.40.2@sha256:18afa43e911f1dff18c7d1eb452361876d9702bb1cdff5c5d75c69617a4065c9
+  image: ghcr.io/dragonflydb/dragonfly:v2.2.3@sha256:1f5c74618ca66f2ea4fe132ea3e4921ca704ac21b85f917cb5488924b948bafc
   replicas: 3 # set to the number of nodes in the cluster
   networkPolicyEnabled: false
   env:
