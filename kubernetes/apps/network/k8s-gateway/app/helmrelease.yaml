@@ -12,7 +12,7 @@ spec:
     operation: copy
   ref:
     tag: 3.7.3
-  url: oci://codeberg.org/k8s-gateway/charts/k8s-gateway
+  url: oci://codefloe.com/k8s-gateway/charts/k8s-gateway
 ---
 # yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
 apiVersion: helm.toolkit.fluxcd.io/v2
@@ -33,6 +33,8 @@ spec:
     remediation:
       retries: 5
   values:
+    image:
+      registry: codefloe.com
     fullnameOverride: k8s-gateway
     watchedResources: ["Ingress", "Service","HTTPRoute"]
     domain: "${SECRET_DOMAIN} ${SECRET_DOMAIN_TWO} ${SECRET_DOMAIN_THREE}"
